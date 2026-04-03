@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anna Reeve Consulting</title>
+  <meta property="og:title" content="Anna Reeve Consulting" />
+  <meta property="og:description" content="Anna Reeve connects business outcomes to behaviour. Executive coaching, leadership programs and change initiatives for leaders and organisations." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.annareeveconsulting.com.au/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Anna Reeve Consulting" />
+  <meta name="twitter:description" content="Executive coaching, leadership programs and change initiatives." />
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #1a1a1a;
+      --dark: #2c2c2c;
+      --mid: #555555;
+      --light: #8a8a8a;
+      --faint: #c8c8c8;
+      --rule: #e4e4e4;
+      --offwhite: #fafafa;
+      --white: #ffffff;
+      --accent: #2e7eb8;
+      --accent-hover: #1f6a9e;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--dark);
+      font-size: 15px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    ::selection { background: rgba(46, 126, 184, 0.15); }
+
+    /* ── Header / Nav ── */
+    header {
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 10;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .logo-img { height: 48px; width: auto; display: block; }
+
+    nav { display: flex; gap: 36px; }
+
+    nav a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--light);
+      cursor: pointer;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover, nav a.active { color: var(--black); text-decoration: none; }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+
+    /* ── Page Wrapper ── */
+    .page {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    /* ── Views ── */
+    .view {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .view.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ── Shared section label ── */
+    .section-label {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 32px;
+    }
+
+    /* ─────────────────────────────
+       HOME
+    ───────────────────────────── */
+    .hero {
+      padding: 100px 0 80px;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: 48px;
+      font-weight: 400;
+      color: var(--black);
+      line-height: 1.15;
+      margin-bottom: 40px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--mid);
+      max-width: 620px;
+      font-weight: 300;
+    }
+
+    .challenge {
+      padding: 72px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .challenge-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .challenge-col p {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--dark);
+      font-weight: 300;
+    }
+
+    .services {
+      padding: 72px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 8px;
+    }
+
+    .service-card {
+      padding: 32px 0;
+      border-top: 2px solid var(--black);
+    }
+
+    .service-card h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--black);
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      color: var(--mid);
+      line-height: 1.7;
+    }
+
+    .services-intro {
+      font-size: 16px;
+      color: var(--dark);
+      font-weight: 400;
+      max-width: 620px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .services-differentiator {
+      font-size: 17px;
+      color: var(--mid);
+      font-weight: 300;
+      max-width: 620px;
+      line-height: 1.85;
+      margin-top: 52px;
+      padding-top: 40px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .home-about {
+      padding: 80px 0;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      gap: 64px;
+      align-items: flex-start;
+    }
+
+    .home-about-text { flex: 1; }
+
+    .home-about-text p {
+      font-size: 15px;
+      color: var(--mid);
+      margin-bottom: 18px;
+      line-height: 1.85;
+    }
+
+    .home-about-text .read-more {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .home-about-text .read-more:hover { color: var(--accent-hover); }
+
+    .home-about-photo { flex-shrink: 0; width: 280px; }
+    .home-about-photo img { width: 100%; height: auto; display: block; }
+
+    .home-contact {
+      padding: 72px 0;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+
+    .home-contact p {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.5;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .home-contact .email-link {
+      display: inline-block;
+      margin-top: 28px;
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 14px 36px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .home-contact .email-link:hover {
+      background: var(--accent);
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    /* ─────────────────────────────
+       ABOUT
+    ───────────────────────────── */
+    .about-page { padding: 100px 0 80px; }
+
+    .about-page > h1 {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 56px;
+      letter-spacing: -0.01em;
+    }
+
+    .about-content { display: flex; gap: 64px; align-items: flex-start; }
+    .about-text { flex: 1; }
+
+    .about-text p {
+      font-size: 15px;
+      color: var(--mid);
+      margin-bottom: 20px;
+      line-height: 1.85;
+    }
+
+    .about-photo { flex-shrink: 0; width: 280px; }
+    .about-photo img { width: 100%; height: auto; display: block; }
+
+    /* ─────────────────────────────
+       WRITING
+    ───────────────────────────── */
+    .writing-page { padding: 100px 0 80px; }
+
+    .writing-page > h1 {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .writing-intro {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--mid);
+      line-height: 1.7;
+      max-width: 580px;
+      margin-bottom: 64px;
+    }
+
+    .article-list { list-style: none; }
+
+    .article-item { border-top: 1px solid var(--rule); padding: 36px 0; }
+    .article-item:last-child { border-bottom: 1px solid var(--rule); }
+
+    .article-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 32px;
+      text-decoration: none;
+    }
+
+    .article-link:hover .article-title { color: var(--accent); }
+
+    .article-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--black);
+      line-height: 1.4;
+      transition: color 0.25s ease;
+      flex: 1;
+    }
+
+    .article-meta {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--faint);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .linkedin-cta {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--rule);
+      font-size: 14px;
+      color: var(--light);
+    }
+
+    .linkedin-cta a { color: var(--accent); font-weight: 500; transition: color 0.2s; }
+    .linkedin-cta a:hover { color: var(--accent-hover); }
+
+    /* ─────────────────────────────
+       CONTACT
+    ───────────────────────────── */
+    .contact-page { padding: 100px 0 80px; }
+
+    .contact-page > h1 {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    .contact-intro {
+      font-size: 17px;
+      font-weight: 300;
+      color: var(--mid);
+      line-height: 1.8;
+      max-width: 520px;
+      margin-bottom: 48px;
+    }
+
+    .contact-email-block {
+      display: inline-block;
+    }
+
+    .contact-email-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 12px;
+    }
+
+    .contact-email-link {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--black);
+      transition: color 0.25s ease;
+      display: block;
+    }
+
+    .contact-email-link:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-linkedin {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid var(--rule);
+      font-size: 14px;
+      color: var(--light);
+    }
+
+    .contact-linkedin a {
+      color: var(--accent);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .contact-linkedin a:hover { color: var(--accent-hover); }
+
+    /* ── Footer ── */
+    footer {
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--rule);
+      margin-top: 24px;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: var(--faint);
+      letter-spacing: 0.04em;
+    }
+
+    .linkedin-icon {
+      width: 20px;
+      height: 20px;
+      fill: var(--faint);
+      transition: fill 0.3s ease;
+      display: block;
+    }
+
+    .linkedin-icon:hover { fill: #0077b5; }
+
+    /* ── Hamburger nav ── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 28px;
+      height: 20px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .nav-hamburger span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: var(--dark);
+      border-radius: 2px;
+      transition: all 0.25s ease;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      header { padding: 18px 24px; }
+      .nav-hamburger { display: flex; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: rgba(255,255,255,0.98);
+        border-bottom: 1px solid var(--rule);
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 0 16px;
+      }
+      nav.open { display: flex; }
+      nav a { padding: 12px 24px; letter-spacing: 0.14em; }
+      nav a::after { display: none; }
+      .page { padding: 0 24px; }
+      .hero { padding: 64px 0 56px; }
+      .hero h1 { font-size: 32px; }
+      .challenge-cols { grid-template-columns: 1fr; gap: 24px; }
+      .services-grid { grid-template-columns: 1fr; gap: 0; }
+      .service-card { border-top-width: 1px; }
+      .home-about { flex-direction: column-reverse; gap: 40px; }
+      .home-about-photo { width: 100%; max-width: 320px; }
+      .about-content { flex-direction: column-reverse; gap: 40px; }
+      .about-photo { width: 100%; max-width: 320px; }
+      .article-link { flex-direction: column; gap: 4px; }
+      .article-meta { order: -1; }
+      .article-title { font-size: 19px; }
+      .home-contact p { font-size: 22px; }
+      .contact-email-link { font-size: 22px; }
+      footer { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <a href="/" onclick="navigate('home'); return false;">
+      <img class="logo-img" src="logo.webp" alt="Anna Reeve Consulting">
+    </a>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="main-nav">
+      <a id="nav-home"    href="/"        onclick="navigate('home'); closeNav(); return false;">Home</a>
+      <a id="nav-about"   href="/about"   onclick="navigate('about'); closeNav(); return false;">About</a>
+      <a id="nav-writing" href="/writing" onclick="navigate('writing'); closeNav(); return false;">Writing</a>
+      <a id="nav-contact" href="/contact" onclick="navigate('contact'); closeNav(); return false;">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ══ HOME ══ -->
+  <div id="view-home" class="view active">
+    <main class="page">
+
+      <section class="hero">
+        <h1>Leadership &amp;<br>Organisation Development</h1>
+        <p>Anna Reeve connects business outcomes to behaviour. She works with leaders and organisations to help them stop and rethink &ndash; to gain insight into what&rsquo;s working and what&rsquo;s not &ndash; and supports them to act in new ways to improve their cultures and performance.</p>
+      </section>
+
+      <section class="challenge">
+        <div class="challenge-cols">
+          <div class="challenge-col">
+            <p>All leaders and organisations have strategic ambitions they work hard to achieve. Too often, it&rsquo;s the hidden issues between people that get in the way &ndash; friction between teams and divisions, unclear communication, egos, politics, and rigid assumptions about how to achieve outcomes.</p>
+          </div>
+          <div class="challenge-col">
+            <p>Great leaders embrace their strengths, work with these challenges and trigger the collective talent of those around them so their strategies succeed. Great organisations do not rely on a few individuals but embed leadership at all levels.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="services">
+        <p class="section-label">Services</p>
+        <p class="services-intro">Clients who work with Anna improve their leadership capability and business performance through her services in:</p>
+        <div class="services-grid">
+          <div class="service-card">
+            <h3>Executive Coaching</h3>
+            <p>Coaching individual leaders to increase their effectiveness, self-awareness and impact.</p>
+          </div>
+          <div class="service-card">
+            <h3>Leadership Programs</h3>
+            <p>Designing and facilitating programs that develop leadership capability across organisations.</p>
+          </div>
+          <div class="service-card">
+            <h3>Change Initiatives</h3>
+            <p>Designing organisational change initiatives that shift culture and drive sustainable performance.</p>
+          </div>
+        </div>
+        <p class="services-differentiator">Consulting to the corporate and government sectors, Anna&rsquo;s unique difference is the strategic business insight she combines with her people and organisational development expertise. She brings a fresh and international perspective to her work from a global career.</p>
+      </section>
+
+      <section class="home-about">
+        <div class="home-about-text">
+          <p class="section-label">About</p>
+          <p>Anna has been advising senior leaders in Australia, Japan, China, India, the UK and the US for over fifteen years, sustained by her passion for learning and helping others to learn and grow.</p>
+          <p>As a member of the executive coaching panels and leadership faculties for top tier global corporates, investment banks and law firms, Anna coaches senior leaders, partners and CEOs and designs and facilitates leadership programs.</p>
+          <p>Anna has an MBA from INSEAD and an arts honours degree from Melbourne University. She is an accredited Executive Coach and Coaching Supervisor.</p>
+          <a class="read-more" onclick="navigate('about')">Read more &rarr;</a>
+        </div>
+        <div class="home-about-photo">
+          <img src="anna-reeve.gif" alt="Anna Reeve" loading="lazy">
+        </div>
+      </section>
+
+      <section class="home-contact">
+        <p>For further information, or to arrange a consultation, please get in touch.</p>
+        <a class="email-link" href="mailto:ar@annareeveconsulting.com.au">Email Anna</a>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ══ ABOUT ══ -->
+  <div id="view-about" class="view">
+    <main class="page">
+      <div class="about-page">
+        <h1>About Anna</h1>
+        <div class="about-content">
+          <div class="about-text">
+            <p>Anna has been advising senior leaders in Australia, Japan, China, India, the UK and the US for over fifteen years, sustained by her passion for learning and helping others to learn and grow.</p>
+            <p>As a member of the executive coaching panels and leadership faculties for top tier global corporates, investment banks and law firms, Anna coaches senior leaders, partners and CEOs and designs and facilitates leadership programs.</p>
+            <p>Executives she works with typically show increased leadership effectiveness between pre- and post-coaching 360-feedback assessments.</p>
+            <p>Anna also supervises coaches (internal and external) individually and through group facilitation.</p>
+            <p>As part of her organisational development work, Anna led an employee engagement program for Europe&rsquo;s largest council which won several UK awards for its sustained impact in engaging over 35,000 employees.</p>
+            <p>She was a partner for several years at a London-based leadership and organisational development consultancy following a background in corporate strategy.</p>
+            <p>Prior to consulting, Anna began her career in Australia as a diplomat (Department of Foreign Affairs and Trade) and served for four years at the Australian Embassy in Tokyo.</p>
+            <p>Anna has an MBA from INSEAD and an arts honours degree from Melbourne University. She is an accredited Executive Coach and Coaching Supervisor and has several psychometric qualifications.</p>
+          </div>
+          <div class="about-photo">
+            <img src="anna-reeve.gif" alt="Anna Reeve" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ══ WRITING ══ -->
+  <div id="view-writing" class="view">
+    <main class="page">
+      <div class="writing-page">
+        <h1>Writing</h1>
+        <p class="writing-intro">Anna writes on leadership, listening, and organisational development. Her articles are published on LinkedIn.</p>
+
+        <ul class="article-list">
+
+          <li class="article-item">
+            <a class="article-link" href="https://www.linkedin.com/pulse/disagreement-isnt-problem-how-your-team-responds-anna-reeve-rxszc" target="_blank" rel="noopener">
+              <h2 class="article-title">Disagreement isn&rsquo;t the problem &ndash; how your team responds is</h2>
+              <span class="article-meta">3 min</span>
+            </a>
+          </li>
+
+          <li class="article-item">
+            <a class="article-link" href="https://www.linkedin.com/pulse/impatience-holding-you-back-leader-anna-reeve-jjd2c" target="_blank" rel="noopener">
+              <h2 class="article-title">Is impatience holding you back as a leader?</h2>
+              <span class="article-meta">4 min</span>
+            </a>
+          </li>
+
+          <li class="article-item">
+            <a class="article-link" href="https://www.linkedin.com/pulse/feeling-bored-finding-gift-your-professional-lull-anna-reeve-1mjec" target="_blank" rel="noopener">
+              <h2 class="article-title">Feeling bored? Finding the gift in your professional lull</h2>
+              <span class="article-meta">4 min</span>
+            </a>
+          </li>
+
+          <li class="article-item">
+            <a class="article-link" href="https://www.linkedin.com/pulse/whats-next-you-anna-reeve-afjre" target="_blank" rel="noopener">
+              <h2 class="article-title">What&rsquo;s next for you?</h2>
+              <span class="article-meta">3 min</span>
+            </a>
+          </li>
+
+          <li class="article-item">
+            <a class="article-link" href="https://www.linkedin.com/pulse/do-you-listen-so-hard-dont-hear-what-people-saying-anna-reeve-vecmc" target="_blank" rel="noopener">
+              <h2 class="article-title">Do you listen so hard you don&rsquo;t hear what people are saying?</h2>
+              <span class="article-meta">3 min</span>
+            </a>
+          </li>
+
+          <li class="article-item">
+            <a class="article-link" href="https://www.linkedin.com/pulse/senior-executive-women-despite-professional-success-anna-reeve" target="_blank" rel="noopener">
+              <h2 class="article-title">Senior executive women &ndash; despite professional success, are you longing for more in your career?</h2>
+              <span class="article-meta">4 min</span>
+            </a>
+          </li>
+
+          <li class="article-item">
+            <a class="article-link" href="https://www.linkedin.com/pulse/senior-women-loyalty-keeping-your-career-hold-when-its-anna-reeve" target="_blank" rel="noopener">
+              <h2 class="article-title">Senior women &ndash; is loyalty keeping your career on hold when it&rsquo;s yearning to evolve?</h2>
+              <span class="article-meta">3 min</span>
+            </a>
+          </li>
+
+          <li class="article-item">
+            <a class="article-link" href="https://www.linkedin.com/pulse/why-psychological-safety-alone-enough-anna-reeve" target="_blank" rel="noopener">
+              <h2 class="article-title">Why psychological safety alone is not enough</h2>
+              <span class="article-meta">4 min</span>
+            </a>
+          </li>
+
+          <li class="article-item">
+            <a class="article-link" href="https://www.linkedin.com/pulse/what-listening-set-point-your-organisation-how-raise-anna-reeve" target="_blank" rel="noopener">
+              <h2 class="article-title">What is the listening &ldquo;set point&rdquo; in your organisation? And how to raise it?</h2>
+              <span class="article-meta">5 min</span>
+            </a>
+          </li>
+
+          <li class="article-item">
+            <a class="article-link" href="https://www.linkedin.com/pulse/just-listen-why-do-we-continue-underrate-listening-leadership-reeve" target="_blank" rel="noopener">
+              <h2 class="article-title">Just Listen! Why do we continue to underrate listening as a leadership skill?</h2>
+              <span class="article-meta">3 min</span>
+            </a>
+          </li>
+
+        </ul>
+
+        <div class="linkedin-cta">
+          <p>Follow Anna on <a href="https://www.linkedin.com/in/anna-reeve-b6237926" target="_blank" rel="noopener">LinkedIn</a> for her latest articles and thinking.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ══ CONTACT ══ -->
+  <div id="view-contact" class="view">
+    <main class="page">
+      <div class="contact-page">
+        <h1>Get in Touch</h1>
+        <p class="contact-intro">For further information, or to arrange a consultation, please email Anna directly.</p>
+
+        <div class="contact-email-block">
+          <p class="contact-email-label">Email</p>
+          <a class="contact-email-link" href="mailto:ar@annareeveconsulting.com.au">ar@annareeveconsulting.com.au</a>
+        </div>
+
+        <div class="contact-linkedin">
+          <p>You can also connect with Anna on <a href="https://www.linkedin.com/in/anna-reeve-b6237926" target="_blank" rel="noopener">LinkedIn</a>.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <span class="footer-copy">&copy; 2026 Anna Reeve Consulting</span>
+    <a href="https://www.linkedin.com/in/anna-reeve-b6237926" target="_blank" title="LinkedIn">
+      <svg class="linkedin-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+      </svg>
+    </a>
+  </footer>
+
+  <script>
+    const views = ['home', 'about', 'writing', 'contact'];
+    // 'home' nav item mirrors the logo click — both navigate to home
+
+    function navigate(page) {
+      const current = document.querySelector('.view.active');
+      if (current) {
+        current.style.opacity = '0';
+        setTimeout(() => {
+          views.forEach(v => {
+            document.getElementById('view-' + v).classList.remove('active');
+            document.getElementById('view-' + v).style.opacity = '0';
+            const nav = document.getElementById('nav-' + v);
+            if (nav) nav.classList.remove('active');
+          });
+          const target = document.getElementById('view-' + page);
+          if (target) {
+            target.classList.add('active');
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => { target.style.opacity = '1'; });
+            });
+            const nav = document.getElementById('nav-' + page);
+            if (nav) nav.classList.add('active');
+            const titles = {
+              home: 'Anna Reeve Consulting',
+              about: 'About | Anna Reeve Consulting',
+              writing: 'Writing | Anna Reeve Consulting',
+              contact: 'Contact | Anna Reeve Consulting'
+            };
+            document.title = titles[page] || 'Anna Reeve Consulting';
+            history.pushState(null, '', page === 'home' ? '/' : '/' + page);
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          }
+        }, 180);
+      }
+    }
+
+    function closeNav() {
+      document.getElementById('main-nav').classList.remove('open');
+      document.getElementById('nav-hamburger').classList.remove('open');
+    }
+
+    document.getElementById('nav-hamburger').addEventListener('click', function () {
+      this.classList.toggle('open');
+      document.getElementById('main-nav').classList.toggle('open');
+    });
+
+    window.addEventListener('popstate', function () {
+      const path = window.location.pathname.replace(/^\//, '') || 'home';
+      const page = views.includes(path) ? path : 'home';
+      navigate(page);
+    });
+
+    (function () {
+      const path = window.location.pathname.replace(/^\//, '') || 'home';
+      const page = views.includes(path) ? path : 'home';
+      // On initial load, just show directly (no fade)
+      views.forEach(v => {
+        document.getElementById('view-' + v).classList.remove('active');
+        document.getElementById('view-' + v).style.opacity = '0';
+        const nav = document.getElementById('nav-' + v);
+        if (nav) nav.classList.remove('active');
+      });
+      const target = document.getElementById('view-' + page);
+      target.classList.add('active');
+      target.style.opacity = '1';
+      const nav = document.getElementById('nav-' + page);
+      if (nav) nav.classList.add('active');
+    })();
+  </script>
+
+</body>
+</html>
